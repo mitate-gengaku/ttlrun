@@ -1,0 +1,21 @@
+; login.ttl（実際の内容に合わせて修正してください）
+; ttlrun から呼ばれると param2 にホスト名が入る
+; （paramcnt はマクロファイル名を含む引数の数）
+
+if paramcnt < 2 then
+    messagebox 'ホスト名が指定されていません' 'ttlrun'
+    end
+endif
+
+hostname = param2
+username = 'user'
+
+; /ask4passwd: 接続時にパスワードを尋ねる（マクロにパスワードを書かない）
+sprintf2 cmd '%s:22 /ssh /2 /auth=password /user=%s /ask4passwd' hostname username
+connect cmd
+
+if result <> 2 then
+    sprintf2 msg '%s に接続できませんでした' hostname
+    messagebox msg 'ttlrun'
+    end
+endif

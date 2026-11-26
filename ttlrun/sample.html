@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ttlrun サンプル</title>
+</head>
+<body>
+  <!-- 方法1: リンク -->
+  <a href="ttlrun://server01">server01 にログイン</a>
+
+  <!-- 方法2: 一覧から選ぶ -->
+  <select id="host">
+    <option>server01</option>
+    <option>server02</option>
+    <option>web01.intra.example.co.jp</option>
+  </select>
+  <button type="button" value="server01">ログイン</button>
+
+  <script>
+    function login(host) {
+      // 最終的な検証は PC 側 (run-ttl.ps1) で行う。ここは入力ミス防止用
+      if (!/^[A-Za-z0-9.-]{1,253}$/.test(host)) { alert('ホスト名が不正です'); return; }
+      location.href = 'ttlrun://' + host;
+    }
+  </script>
+</body>
+</html>
